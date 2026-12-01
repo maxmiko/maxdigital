@@ -70,9 +70,11 @@
       btn.textContent = 'Sūta...';
       btn.disabled = true;
 
+      var data = new FormData(contactForm);
+      data.append('page', location.href); // CRM видит, с какой страницы заявка
       fetch(contactForm.action, {
         method: 'POST',
-        body: new FormData(contactForm),
+        body: data,
         headers: { 'Accept': 'application/json' }
       }).then(function (response) {
         if (response.ok) {
