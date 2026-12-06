@@ -1,5 +1,5 @@
 /* ============================================
-   MaxDigital.lv — Main JavaScript
+   MaxDigital.lv - Main JavaScript
    ============================================ */
 
 (function () {
