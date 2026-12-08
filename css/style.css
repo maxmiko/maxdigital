@@ -262,13 +262,6 @@ p { margin-bottom: 1em; }
   letter-spacing: .04em;
   text-transform: uppercase;
 }
-/* Same badge inside a narrow service card: sentence case and own width, so it stays one line */
-.service-type-card .hero-badge {
-  align-self: center;
-  text-transform: none;
-  letter-spacing: 0;
-  margin: 2px 0 12px;
-}
 .hero h1 { margin-bottom: 20px; }
 .hero p {
   font-size: 1.1rem;
