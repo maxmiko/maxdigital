@@ -33,3 +33,4 @@ Desktop.ini
 # Node (на случай если появится)
 node_modules/
 npm-debug.log*
+.playwright-mcp/

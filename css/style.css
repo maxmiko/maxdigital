@@ -1205,6 +1205,7 @@ a.service-type-card:hover .stc-link { text-decoration: underline; }
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
+.process-steps-grid.steps-4 { grid-template-columns: repeat(4, 1fr); }
 .psg-step {
   background: #fff;
   border-radius: var(--radius);
@@ -1826,6 +1827,7 @@ a.service-type-card:hover .stc-link { text-decoration: underline; }
 @media (max-width: 900px) {
   .service-types-grid { grid-template-columns: repeat(3, 1fr); }
   .process-steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-steps-grid.steps-4 { grid-template-columns: repeat(2, 1fr); }
   .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
   .pricing-card.featured { transform: none; }
 }
@@ -1838,5 +1840,6 @@ a.service-type-card:hover .stc-link { text-decoration: underline; }
   .service-types-grid { grid-template-columns: repeat(2, 1fr); }
   .results-grid { grid-template-columns: 1fr; }
   .process-steps-grid { grid-template-columns: 1fr; }
+  .process-steps-grid.steps-4 { grid-template-columns: 1fr; }
   .pricing-grid { max-width: 100%; }
 }
