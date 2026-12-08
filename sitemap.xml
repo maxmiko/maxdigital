@@ -2,91 +2,121 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://maxdigital.lv/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/pakalpojumi/reklamas-izveide/</loc>
-    <lastmod>2026-06-08</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/pakalpojumi/google-reklama/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maxdigital.lv/pakalpojumi/displeja-reklama/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maxdigital.lv/pakalpojumi/remarketing-reklama/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maxdigital.lv/pakalpojumi/youtube-reklama/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/pakalpojumi/meta-reklama/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/pakalpojumi/facebook-reklama/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/pakalpojumi/instagram-reklama/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/pakalpojumi/tiktok-reklama/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maxdigital.lv/pakalpojumi/tiktok-video/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/blogs/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/blogs/google-ads-latvija/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/blogs/meta-reklama-strategija/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-06-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/blogs/facebook-reklama-biznesam/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-06-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/blogs/instagram-marketings/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-06-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/blogs/tiktok-reklama-latvija/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-06-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://maxdigital.lv/blogs/digitalais-marketings-termini/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/par-mani/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://maxdigital.lv/kontakti/</loc>
-    <lastmod>2025-03-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
