@@ -60,9 +60,70 @@
     });
   }
 
+
+  // --- Lead source without cookies (same scheme as maxweb.lv) ---
+  // Lapa: the page the visitor came to the form from (CTA links carry ?pakalpojums=<slug>).
+  // Avots: utm_source, else the external referring domain, else "direct"; kept for the tab only
+  // (sessionStorage, no cookie), so the form on /kontakti/ still knows where the visit came from.
+  // Pakalpojums: ?pakalpojums=<slug> from the CTA link, else the select.
+  function referrerSource() {
+    var utm = new URLSearchParams(location.search).get('utm_source');
+    if (utm) return utm.toLowerCase();
+    var host = '';
+    try { host = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) { return null; }
+    if (!host || host === location.hostname.replace(/^www\./, '')) return null;
+    if (/(^|\.)google\./.test(host)) return 'google';
+    if (/(^|\.)bing\.com$/.test(host)) return 'bing';
+    if (/(^|\.)facebook\.com$/.test(host)) return 'facebook';
+    if (/(^|\.)instagram\.com$/.test(host)) return 'instagram';
+    return host;
+  }
+  function leadSource() {
+    try { return sessionStorage.getItem('md_source') || referrerSource() || 'direct'; }
+    catch (e) { return referrerSource() || 'direct'; }
+  }
+  // A new external source (utm or another site) replaces the stored one; internal clicks keep it.
+  try {
+    var fresh = referrerSource();
+    if (fresh) sessionStorage.setItem('md_source', fresh);
+    else if (!sessionStorage.getItem('md_source')) sessionStorage.setItem('md_source', 'direct');
+  } catch (e) {}
+
+  function leadPage() {
+    try {
+      var ref = new URL(document.referrer);
+      if (ref.hostname === location.hostname && ref.pathname !== location.pathname) return ref.pathname;
+    } catch (e) {}
+    return location.pathname;
+  }
+  function prefillLeadFields(form) {
+    var slug = new URLSearchParams(location.search).get('pakalpojums');
+    var select = form.querySelector('select[name="service"]');
+    if (slug && select) {
+      var opt = select.querySelector('option[value="' + slug.replace(/[^a-z0-9-]/g, '') + '"]');
+      if (opt) opt.selected = true;
+    }
+    form.querySelector('[name="lapa"]').value = leadPage();
+    form.querySelector('[name="avots"]').value = leadSource();
+    form.querySelector('[name="pakalpojums"]').value = slug || '';
+  }
+  function leadData(form) {
+    var data = new FormData(form);
+    var select = form.querySelector('select[name="service"]');
+    var service = (select && select.value) || data.get('pakalpojums') || '';
+    data.set('pakalpojums', service);
+    data.set('page', location.href); // cross-origin requests send only the origin as referer
+    // One summary line in the message, so it reaches the email even if the CRM ignores extra fields
+    var line = 'Lapa: ' + data.get('lapa') + ' · Avots: ' + data.get('avots') + (service ? ' · Pakalpojums: ' + service : '');
+    var message = (data.get('message') || '').trim();
+    data.set('message', message ? message + '\n\n' + line : line);
+    return data;
+  }
+
   // --- Contact form ---
   var contactForm = document.querySelector('.contact-form');
   if (contactForm) {
+    prefillLeadFields(contactForm);
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = contactForm.querySelector('.btn');
@@ -70,8 +131,7 @@
       btn.textContent = 'Sūta...';
       btn.disabled = true;
 
-      var data = new FormData(contactForm);
-      data.append('page', location.href); // CRM видит, с какой страницы заявка
+      var data = leadData(contactForm);
       fetch(contactForm.action, {
         method: 'POST',
         body: data,

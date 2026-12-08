@@ -168,6 +168,9 @@
           <h2 class="mb-4">Nosūtiet ziņojumu</h2>
           <form class="contact-form fade-in" action="https://crm.maxweb.lv/api/intake/maxdigital" method="POST">
             <!-- Ловушка для ботов: люди это поле не видят и не заполняют -->
+            <input type="hidden" name="lapa" value="">
+            <input type="hidden" name="avots" value="">
+            <input type="hidden" name="pakalpojums" value="">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
             <div class="form-group">
               <label for="name">Vards un uzvards *</label>
@@ -189,7 +192,13 @@
                 <option value="meta-reklama">Meta Reklāma</option>
                 <option value="facebook-reklama">Facebook Reklāma</option>
                 <option value="instagram-reklama">Instagram Reklāma</option>
+                <option value="displeja-reklama">Displeja Reklāma</option>
+                <option value="remarketing-reklama">Remārketings</option>
+                <option value="youtube-reklama">YouTube Reklāma</option>
                 <option value="tiktok-reklama">TikTok Reklāma</option>
+                <option value="tiktok-video">TikTok Video</option>
+                <option value="reklamas-izveide">Reklāmas kampaņas izveide</option>
+                <option value="konsultacija">Konsultācija</option>
                 <option value="seo">SEO optimizācija</option>
                 <option value="cits">Cits</option>
               </select>
