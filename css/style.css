@@ -1843,3 +1843,6 @@ a.service-type-card:hover .stc-link { text-decoration: underline; }
   .process-steps-grid.steps-4 { grid-template-columns: 1fr; }
   .pricing-grid { max-width: 100%; }
 }
+
+/* Blog: grafikas kartīte rakstā */
+.blog-post .post-content .post-figure { margin: 32px auto; }
