@@ -138,6 +138,7 @@
         headers: { 'Accept': 'application/json' }
       }).then(function (response) {
         if (response.ok) {
+          track('generate_lead', { form_page: location.pathname, lead_source: data.get('avots') || '' });
           btn.textContent = 'Nosūtīts!';
           btn.style.background = '#10b981';
           contactForm.reset();
@@ -173,20 +174,89 @@
     span.textContent = new Date().getFullYear();
   });
 
-  // --- Cookie Banner ---
-  var cookieBanner = document.getElementById('cookieBanner');
-  if (cookieBanner && !localStorage.getItem('cookieConsent')) {
-    setTimeout(function () {
-      cookieBanner.classList.add('visible');
-    }, 800);
-    document.getElementById('cookieAccept').addEventListener('click', function () {
-      localStorage.setItem('cookieConsent', 'accepted');
-      cookieBanner.classList.remove('visible');
+  // --- Analytics (GA4) only after consent ---
+  // "Basic" Consent Mode: gtag.js is not loaded at all until the visitor clicks "Piekrist".
+  // Ads signals stay denied: this site runs no ads, it only measures visits and leads.
+  var GA_ID = 'G-BFJ8418G84';
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  var gaLoaded = false;
+  function loadAnalytics() {
+    if (gaLoaded || !GA_ID) return;
+    gaLoaded = true;
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
     });
-    document.getElementById('cookieDecline').addEventListener('click', function () {
-      localStorage.setItem('cookieConsent', 'declined');
-      cookieBanner.classList.remove('visible');
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+  function track(name, params) {
+    if (gaLoaded) gtag('event', name, params || {});
+  }
+  window.mdTrack = track;
+
+  // Phone, email and WhatsApp clicks
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (href.indexOf('tel:') === 0) track('click_phone', { link_url: href });
+    else if (href.indexOf('mailto:') === 0) track('click_email', { link_url: href });
+    else if (href.indexOf('wa.me') !== -1) track('click_whatsapp', { link_url: href });
+  });
+
+  // --- Cookie Banner ---
+  // The banner markup comes after this script in the HTML, so wait for the DOM.
+  function initConsent() {
+    var cookieBanner = document.getElementById('cookieBanner');
+    function setConsent(value) {
+      try { localStorage.setItem('cookieConsent', value); } catch (e) {}
+      if (cookieBanner) cookieBanner.classList.remove('visible');
+      if (value === 'accepted') {
+        loadAnalytics();
+        return;
+      }
+      // Declined: remove any Google Analytics cookies left from an earlier "Piekrist"
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name.indexOf('_ga') === 0) {
+          var host = location.hostname.replace(/^www\./, '');
+          document.cookie = name + '=; Max-Age=0; path=/';
+          document.cookie = name + '=; Max-Age=0; path=/; domain=.' + host;
+        }
+      });
+      if (gaLoaded) {
+        // Withdrawn after accepting: stop storage now, reload to drop the script
+        gtag('consent', 'update', { analytics_storage: 'denied' });
+        location.reload();
+      }
+    }
+    var consent = null;
+    try { consent = localStorage.getItem('cookieConsent'); } catch (e) {}
+    if (consent === 'accepted') loadAnalytics();
+    if (cookieBanner) {
+      document.getElementById('cookieAccept').addEventListener('click', function () { setConsent('accepted'); });
+      document.getElementById('cookieDecline').addEventListener('click', function () { setConsent('declined'); });
+      if (!consent) {
+        setTimeout(function () { cookieBanner.classList.add('visible'); }, 800);
+      }
+    }
+    // Footer link: change the choice at any time
+    document.querySelectorAll('.cookie-settings').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (cookieBanner) cookieBanner.classList.add('visible');
+      });
     });
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initConsent);
+  else initConsent();
 
 })();
