@@ -1846,3 +1846,5 @@ a.service-type-card:hover .stc-link { text-decoration: underline; }
 
 /* Blog: grafikas kartīte rakstā */
 .blog-post .post-content .post-figure { margin: 32px auto; }
+.blog-post .post-content ol { list-style: decimal; margin: 14px 0; padding-left: 24px; }
+.blog-post .post-content ol li { padding: 5px 0 5px 4px; color: var(--text-secondary); line-height: 1.7; }
