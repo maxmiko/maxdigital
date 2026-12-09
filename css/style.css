@@ -1857,3 +1857,12 @@ a.service-type-card:hover .stc-link { text-decoration: underline; }
 .slp-db-step.s3 .slp-db-step-bar { background: var(--primary); height: 70px; }
 .slp-db-step-label { font-size: .78rem; font-weight: 600; color: var(--text-secondary); line-height: 1.3; }
 .slp-db-step.s3 .slp-db-step-label { color: var(--primary); }
+
+/* Pakalpojumu kartītes: 2 krāsas + leģenda (ilustrācija, ne dati) */
+.slp-db-bar, .slp-db-bar.hi { background: rgba(79,70,229,.3); }
+.slp-db-bar.active { background: var(--primary); }
+.slp-db-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: .72rem; color: var(--text-secondary); }
+.slp-db-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.slp-db-key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: rgba(79,70,229,.3); }
+.slp-db-key.now { background: var(--primary); }
+.slp-db-legend .slp-db-note { margin-left: auto; font-style: italic; }
