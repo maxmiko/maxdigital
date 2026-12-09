@@ -173,19 +173,19 @@
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
             <div class="form-group">
               <label for="name">Vards un uzvards *</label>
-              <input type="text" id="name" name="name" required placeholder="Jusu vards">
+              <input type="text" id="name" name="name" required autocomplete="name" placeholder="Jūsu vārds">
             </div>
             <div class="form-group">
               <label for="email">E-pasts *</label>
-              <input type="email" id="email" name="email" required placeholder="jusu@epasts.lv">
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="jusu@epasts.lv">
             </div>
             <div class="form-group">
               <label for="phone">Telefons</label>
-              <input type="tel" id="phone" name="phone" placeholder="+371 __ ___ ___">
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+371 __ ___ ___">
             </div>
             <div class="form-group">
               <label for="service">Pakalpojums</label>
-              <select id="service" name="service">
+              <select id="service" name="service" autocomplete="off">
                 <option value="">Izvēlieties pakalpojumu</option>
                 <option value="google-reklama">Google Reklāma</option>
                 <option value="meta-reklama">Meta Reklāma</option>
@@ -203,7 +203,7 @@
             </div>
             <div class="form-group">
               <label for="message">Ziņojums *</label>
-              <textarea id="message" name="message" required placeholder="Pastastiet par savu projektu vai jautajumu..."></textarea>
+              <textarea id="message" name="message" required autocomplete="off" placeholder="Pastāstiet par savu projektu vai jautājumu..."></textarea>
             </div>
             <button type="submit" class="btn btn-primary">Nosūtīt ziņojumu</button>
           </form>
