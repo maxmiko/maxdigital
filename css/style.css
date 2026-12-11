@@ -1608,7 +1608,7 @@ a.service-type-card:hover .stc-link { text-decoration: underline; }
    ============================================ */
 .services-grouped-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
   margin-top: 48px;
 }
@@ -1712,6 +1712,9 @@ a.service-type-card:hover .stc-link { text-decoration: underline; }
   margin: 6px 12px;
 }
 
+@media (max-width: 1200px) {
+  .services-grouped-grid { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 900px) {
   .services-grouped-grid { grid-template-columns: 1fr; max-width: 480px; margin: 48px auto 0; }
 }
