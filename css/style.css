@@ -1967,3 +1967,15 @@ a.service-type-card:hover .stc-link { text-decoration: underline; }
 .slp-db-key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: rgba(79,70,229,.3); }
 .slp-db-key.now { background: var(--primary); }
 .slp-db-legend .slp-db-note { margin-left: auto; font-style: italic; }
+
+/* Blog: ekrānattēls ar parakstu */
+.blog-post .post-content .post-shot { margin: 24px 0 32px; }
+.blog-post .post-content .post-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.blog-post .post-content .post-shot figcaption { margin-top: 8px; font-size: .85rem; color: var(--text-secondary); }
+.blog-post .post-content code { font-size: .88em; overflow-wrap: anywhere; }
