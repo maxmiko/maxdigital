@@ -34,3 +34,6 @@ Desktop.ini
 node_modules/
 npm-debug.log*
 .playwright-mcp/
+
+# Internal research, plans and ad-account screenshots (repo is public)
+docs/
