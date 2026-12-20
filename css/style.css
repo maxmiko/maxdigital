@@ -315,6 +315,8 @@ p { margin-bottom: 1em; }
     z-index: 99;
   }
   .nav.open { transform: translateX(0); }
+  /* closed off-canvas menu must not widen the page (20.12.2026) */
+  html, body { overflow-x: clip; }
   .nav a { width: 100%; padding: 14px 16px; font-size: .95rem; }
   .nav-dropdown .dropdown-menu {
     position: static;
@@ -1892,3 +1894,28 @@ a.service-type-card:hover .stc-link { text-decoration: underline; }
 }
 .blog-post .post-content .post-shot figcaption { margin-top: 8px; font-size: .85rem; color: var(--text-secondary); }
 .blog-post .post-content code { font-size: .88em; overflow-wrap: anywhere; }
+
+/* Hero platforms (20.12.2026) */
+.hero p.hero-desc { margin-bottom: 20px; max-width: 520px; }
+.hero-desc strong { color: var(--text); font-weight: 600; }
+.hero-platforms { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; max-width: 520px; }
+.hero-platforms a {
+  display: inline-block; padding: 6px 14px; border-radius: 100px;
+  border: 1px solid var(--border-light); background: #fff;
+  color: var(--text); font-size: .9rem; font-weight: 500; text-decoration: none;
+  transition: border-color .2s, color .2s;
+}
+.hero-platforms a:hover, .hero-platforms a:focus-visible { border-color: var(--primary); color: var(--primary); }
+.hero p.hero-help { font-size: .95rem; margin-bottom: 28px; }
+.hero-help a { color: var(--primary); font-weight: 600; }
+.hero-photo { position: relative; width: 100%; max-width: 480px; margin: 0; }
+.hero-photo .hero-img { display: block; max-width: 100%; }
+.hero-photo-bar {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 14px 20px;
+  background: rgba(17, 24, 39, .72);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: #fff; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1rem;
+  letter-spacing: .01em; text-align: center;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
