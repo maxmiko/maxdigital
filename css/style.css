@@ -1919,3 +1919,4 @@ a.service-type-card:hover .stc-link { text-decoration: underline; }
   letter-spacing: .01em; text-align: center;
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
+.sources-note { margin: 24px auto 0; max-width: 720px; text-align: center; font-size: .78rem; color: var(--text-secondary); }
