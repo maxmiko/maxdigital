@@ -1897,7 +1897,7 @@ a.service-type-card:hover .stc-link { text-decoration: underline; }
 
 /* Hero platforms (20.12.2026) */
 .hero p.hero-desc { margin-bottom: 20px; max-width: 520px; }
-.hero-desc a { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.hero-desc strong { color: var(--text); font-weight: 600; }
 .hero-platforms { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; max-width: 520px; }
 .hero-platforms a {
   display: inline-block; padding: 6px 14px; border-radius: 100px;
