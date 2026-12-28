@@ -82,7 +82,7 @@ ErrorDocument 404 /404.html
 
 # --- Block access to hidden files ---
 # Service files from the git repo are not part of the site
-RedirectMatch 404 ^/(memory|scripts|docs)(/.*)?$
+RedirectMatch 404 ^/(memory|scripts|docs|partials)(/.*)?$
 <FilesMatch "\.(md|py)$|^formspree\.json$">
   <IfModule mod_authz_core.c>
     Require all denied
