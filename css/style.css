@@ -557,3 +557,4 @@ p { text-wrap: pretty; }
   .path > li > div[data-for]:not([hidden]) { display: contents; }
 }
 .hero-photo img { margin-bottom: -2px; }
+@media (min-width: 961px) { .duo--text { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; } }
