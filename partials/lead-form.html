@@ -1,0 +1,51 @@
+<div class="lead-form">
+  <form class="contact-form" action="https://crm.maxweb.lv/api/intake/maxdigital" method="POST">
+    <input type="hidden" name="lapa" value="">
+    <input type="hidden" name="avots" value="">
+    <input type="hidden" name="pakalpojums" value="">
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="full">
+      <label for="name">Vārds</label>
+      <input type="text" id="name" name="name" required autocomplete="name">
+    </div>
+    <div>
+      <label for="email">E-pasts</label>
+      <input type="email" id="email" name="email" required autocomplete="email">
+    </div>
+    <div>
+      <label for="phone">Telefons <span>(ja ērtāk zvanīt)</span></label>
+      <input type="tel" id="phone" name="phone" autocomplete="tel">
+    </div>
+    <div class="full">
+      <label for="service">Par ko runāsim</label>
+      <select id="service" name="service" autocomplete="off">
+        <option value="">Vēl nezinu, vajag padomu</option>
+        <option value="google-reklama">Google reklāma</option>
+        <option value="displeja-reklama">Displeja reklāma</option>
+        <option value="remarketing-reklama">Remārketings</option>
+        <option value="youtube-reklama">YouTube reklāma</option>
+        <option value="meta-reklama">Meta reklāma (Facebook un Instagram)</option>
+        <option value="facebook-reklama">Facebook reklāma</option>
+        <option value="instagram-reklama">Instagram reklāma</option>
+        <option value="tiktok-reklama">TikTok reklāma</option>
+        <option value="tiktok-video">TikTok video</option>
+        <option value="pinterest-reklama">Pinterest reklāma</option>
+        <option value="chatgpt-reklama">ChatGPT reklāma</option>
+        <option value="reklamas-izveide">Kampaņas izveide ar nodošanu</option>
+        <option value="konsultacija">Konta audits vai apmācība</option>
+        <option value="cits">Cits</option>
+      </select>
+    </div>
+    <div class="full">
+      <label for="message">Ko pārdodat un kam <span>(nav obligāti)</span></label>
+      <textarea id="message" name="message" autocomplete="off"></textarea>
+    </div>
+    <p class="full lead-error" role="alert" hidden>Ziņa netika nosūtīta. Mēģiniet vēlreiz vai rakstiet uz <a href="mailto:info@maxdigital.lv">info@maxdigital.lv</a>.</p>
+    <div class="full"><button type="submit" class="btn btn-primary">Pieteikt bezmaksas sarunu</button></div>
+    <p class="full lead-small">Datus izmantoju tikai, lai jums atbildētu. <a href="/privatuma-politika/">Privātuma politika</a></p>
+  </form>
+  <div class="lead-done" role="status" tabindex="-1" hidden>
+    <h2>Paldies, ziņu saņēmu</h2>
+    <p>Atbildēšu uz jūsu e-pastu, parasti tajā pašā darba dienā. Ja steidzas, zvaniet <a href="tel:+37126796921">+371 26 796 921</a>.</p>
+  </div>
+</div>
