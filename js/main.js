@@ -1,65 +1,87 @@
-/* ============================================
-   MaxDigital.lv - Main JavaScript
-   ============================================ */
-
+/* MaxDigital.lv. After editing run: python3 scripts/build.py */
 (function () {
   'use strict';
 
-  // --- Sticky header shadow ---
-  const header = document.querySelector('.header');
-  if (header) {
-    window.addEventListener('scroll', function () {
-      header.classList.toggle('scrolled', window.scrollY > 10);
-    }, { passive: true });
+  // --- Menu ---
+  var toggle = document.querySelector('.menu-toggle');
+  var nav = document.querySelector('.nav');
+  var group = document.querySelector('.nav-group');
+  if (toggle && nav && group) {
+    var groupButton = group.querySelector('button');
+    var setMenu = function (open) {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    var setGroup = function (open) {
+      group.classList.toggle('open', open);
+      groupButton.setAttribute('aria-expanded', open);
+    };
+    toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    groupButton.addEventListener('click', function () { setGroup(!group.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) { setMenu(false); setGroup(false); } });
+    document.addEventListener('click', function (e) { if (!group.contains(e.target)) setGroup(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (group.classList.contains('open')) { setGroup(false); groupButton.focus(); }
+      else if (nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
+    });
+    matchMedia('(max-width: 960px)').addEventListener('change', function () { setMenu(false); setGroup(false); });
   }
 
-  // --- Mobile menu toggle ---
-  const menuToggle = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.nav');
-  if (menuToggle && nav) {
-    menuToggle.addEventListener('click', function () {
-      const isOpen = nav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+  // --- "See your ad": the visitor's words go into the mock screens. Nothing is sent anywhere. ---
+  document.querySelectorAll('[data-try]').forEach(function (box) {
+    var inputs = box.querySelectorAll('[data-in]');
+    var state = {};
+    inputs.forEach(function (i) { state[i.dataset.in] = i.placeholder; });
+    if (!state.company) state.company = 'Jūsu uzņēmums';
+    function slugify(s) {
+      return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(sia|as|ik)\s+/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'jusu-uznemums';
+    }
+    function render() {
+      inputs.forEach(function (i) { state[i.dataset.in] = i.value.trim() || i.placeholder; });
+      var values = {
+        offer: state.offer.charAt(0).toUpperCase() + state.offer.slice(1),
+        query: state.offer.charAt(0).toLowerCase() + state.offer.slice(1),
+        company: state.company,
+        initial: state.company.replace(/^(SIA|AS|IK)\s+/i, '').replace(/[^\p{L}\p{N}]/gu, '').charAt(0).toUpperCase() || 'J',
+        domain: slugify(state.company) + '.lv'
+      };
+      box.querySelectorAll('[data-b]').forEach(function (el) { el.textContent = values[el.dataset.b]; });
+    }
+    inputs.forEach(function (i) {
+      i.addEventListener('input', render);
+      if (i.value) render(); // the browser restored a typed value
     });
 
-    // Close on link click
-    nav.querySelectorAll('a:not(.nav-dropdown > a)').forEach(function (link) {
-      link.addEventListener('click', function () {
-        nav.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+    var tabs = box.querySelectorAll('[data-tab]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab); });
+        box.querySelectorAll('[data-for]').forEach(function (el) { el.hidden = el.dataset.for !== tab.dataset.tab; });
+        track('ad_preview', { platform: tab.dataset.tab });
       });
     });
 
-    // Mobile dropdown toggle
-    nav.querySelectorAll('.nav-dropdown > a').forEach(function (toggle) {
-      toggle.addEventListener('click', function (e) {
-        if (window.innerWidth <= 768) {
-          e.preventDefault();
-          toggle.parentElement.classList.toggle('open');
-        }
-      });
+    // The button under the path carries what was typed into the form below
+    var go = box.querySelector('[data-to-form]');
+    if (go) go.addEventListener('click', function () {
+      var form = document.querySelector('.contact-form');
+      var active = box.querySelector('[data-tab][aria-pressed="true"]');
+      if (!form || !active) return;
+      var typed = [];
+      inputs.forEach(function (i) { if (i.value.trim()) typed.push((i.dataset.in === 'company' ? 'Uzņēmums: ' : 'Piedāvājums: ') + i.value.trim()); });
+      var message = form.elements.message;
+      if (typed.length && (!message.value || message.value === message.dataset.auto)) {
+        message.value = message.dataset.auto = typed.join('\n');
+      }
+      form.elements.service.value = active.dataset.service;
     });
-  }
+  });
 
-  // --- Scroll animations ---
-  var animatedElements = document.querySelectorAll('.fade-in');
-  if (animatedElements.length > 0 && 'IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-    animatedElements.forEach(function (el) {
-      observer.observe(el);
-    });
-  }
-
+  // Table of contents in articles: open on wide screens, folded on phones
+  var toc = document.querySelector('.toc details');
+  if (toc && matchMedia('(max-width: 1240px)').matches) toc.open = false;
 
   // --- Lead source without cookies (same scheme as maxweb.lv) ---
   // Lapa: the page the visitor came to the form from (CTA links carry ?pakalpojums=<slug>).
@@ -89,7 +111,9 @@
     else if (!sessionStorage.getItem('md_source')) sessionStorage.setItem('md_source', 'direct');
   } catch (e) {}
 
+  // On /kontakti/ the interesting page is the one before it; everywhere else the form sits on the page itself.
   function leadPage() {
+    if (location.pathname.indexOf('/kontakti') !== 0) return location.pathname;
     try {
       var ref = new URL(document.referrer);
       if (ref.hostname === location.hostname && ref.pathname !== location.pathname) return ref.pathname;
@@ -97,7 +121,8 @@
     return location.pathname;
   }
   function prefillLeadFields(form) {
-    var slug = new URLSearchParams(location.search).get('pakalpojums');
+    var box = form.closest('[data-service]');
+    var slug = new URLSearchParams(location.search).get('pakalpojums') || (box && box.dataset.service) || '';
     var select = form.querySelector('select[name="service"]');
     if (slug && select) {
       var opt = select.querySelector('option[value="' + slug.replace(/[^a-z0-9-]/g, '') + '"]');
@@ -105,7 +130,7 @@
     }
     form.querySelector('[name="lapa"]').value = leadPage();
     form.querySelector('[name="avots"]').value = leadSource();
-    form.querySelector('[name="pakalpojums"]').value = slug || '';
+    form.querySelector('[name="pakalpojums"]').value = slug;
   }
   function leadData(form) {
     var data = new FormData(form);
@@ -124,55 +149,34 @@
   var contactForm = document.querySelector('.contact-form');
   if (contactForm) {
     prefillLeadFields(contactForm);
+    var error = contactForm.querySelector('.lead-error');
+    var done = contactForm.parentElement.querySelector('.lead-done');
+    var button = contactForm.querySelector('button[type="submit"]');
+    var label = button.textContent;
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var btn = contactForm.querySelector('.btn');
-      var originalText = btn.textContent;
-      btn.textContent = 'Sūta...';
-      btn.disabled = true;
-
+      button.textContent = 'Sūta...';
+      button.disabled = true;
+      error.hidden = true;
       var data = leadData(contactForm);
-      fetch(contactForm.action, {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      }).then(function (response) {
-        if (response.ok) {
+      fetch(contactForm.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+        .then(function (response) {
+          if (!response.ok) throw new Error(response.status);
           track('generate_lead', { form_page: location.pathname, lead_source: data.get('avots') || '' });
-          btn.textContent = 'Nosūtīts!';
-          btn.style.background = '#10b981';
-          contactForm.reset();
-          setTimeout(function () {
-            btn.textContent = originalText;
-            btn.style.background = '';
-            btn.disabled = false;
-          }, 3000);
-        } else {
-          btn.textContent = 'Kļūda. Mēģiniet vēlreiz.';
-          btn.style.background = '#ef4444';
-          setTimeout(function () {
-            btn.textContent = originalText;
-            btn.style.background = '';
-            btn.disabled = false;
-          }, 3000);
-        }
-      }).catch(function () {
-        btn.textContent = 'Kļūda. Mēģiniet vēlreiz.';
-        btn.style.background = '#ef4444';
-        setTimeout(function () {
-          btn.textContent = originalText;
-          btn.style.background = '';
-          btn.disabled = false;
-        }, 3000);
-      });
+          contactForm.hidden = true;
+          done.hidden = false;
+          done.focus({ preventScroll: true });
+          done.scrollIntoView({ block: 'center' });
+        })
+        .catch(function () {
+          error.hidden = false;
+          button.textContent = label;
+          button.disabled = false;
+        });
     });
   }
 
-  // --- Current year in footer ---
-  var yearSpans = document.querySelectorAll('.current-year');
-  yearSpans.forEach(function (span) {
-    span.textContent = new Date().getFullYear();
-  });
+  document.querySelectorAll('.current-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   // --- Analytics (GA4) only after consent ---
   // "Basic" Consent Mode: gtag.js is not loaded at all until the visitor clicks "Piekrist".
@@ -213,7 +217,6 @@
   });
 
   // --- Cookie Banner ---
-  // The banner markup comes after this script in the HTML, so wait for the DOM.
   function initConsent() {
     var cookieBanner = document.getElementById('cookieBanner');
     function setConsent(value) {
